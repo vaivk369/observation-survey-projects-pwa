@@ -16,11 +16,11 @@ interface Environment {
 
 //projects and survey for docker
 export const environment:Environment = {
-  production: true,
-  baseURL: window['env' as any]['baseURL' as any] as unknown as string,
-  projectsBaseURL: window['env' as any]['projectsBaseURL' as any] as unknown as string,
-  surveyBaseURL: window['env' as any]['surveyBaseURL' as any] as unknown as string,
-  capabilities:window['env' as any]['capabilities' as any] as unknown as any
+  production: false,
+  baseURL: 'http://localhost:5006',
+  projectsBaseURL: 'http://localhost:5003',
+  surveyBaseURL: 'http://localhost:5002',
+  capabilities:'all'
 }
 
 

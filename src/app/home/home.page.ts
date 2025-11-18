@@ -20,7 +20,8 @@ register();
   styleUrls: ['./home.page.scss'],
 })
 export class HomePage {
-  formListingUrl = (environment.capabilities.includes('project' || 'all') ?  urlConfig.subProject : urlConfig.subSurvey ) + urlConfig['formListing'].listingUrl; 
+  formListingUrl = ((environment.capabilities.includes('project') || environment.capabilities.includes('all'))?  urlConfig.subProject : 
+  urlConfig.subSurvey ) + urlConfig['formListing'].listingUrl; 
   swiperModules = [IonicSlides];
   jsonData: any;
   baseApiService: any;
@@ -55,6 +56,8 @@ export class HomePage {
   }
 
   async getHomeListing() {
+    console.log('environment capabilities',environment.capabilities);
+    console.log('formListingUrl',this.formListingUrl);
     await this.loader.showLoading("Please wait while loading...");
     this.baseApiService
       .post(

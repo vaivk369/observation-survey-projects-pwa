@@ -17,9 +17,9 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root',
 })
 export class ProfileService {
-  profileListingUrl = (environment.capabilities.includes('project' || 'all') ?  urlConfig.subProject : urlConfig.subSurvey ) + urlConfig['profileListing'].listingUrl;
-  formListingUrl = (environment.capabilities.includes('project' || 'all') ?  urlConfig.subProject : urlConfig.subSurvey ) + urlConfig['formListing'].listingUrl;  
-  entityConfigUrl = (environment.capabilities.includes('project' || 'all') ?  urlConfig.subProject : urlConfig.subSurvey ) + urlConfig['profileListing'].entityConfigUrl;  
+  profileListingUrl = ((environment.capabilities.includes('project') || environment.capabilities.includes('all')) ?  urlConfig.subProject : urlConfig.subSurvey ) + urlConfig['profileListing'].listingUrl;
+  formListingUrl = ((environment.capabilities.includes('project') || environment.capabilities.includes('all')) ?  urlConfig.subProject : urlConfig.subSurvey ) + urlConfig['formListing'].listingUrl;  
+  entityConfigUrl = ((environment.capabilities.includes('project') || environment.capabilities.includes('all')) ?  urlConfig.subProject : urlConfig.subSurvey ) + urlConfig['profileListing'].entityConfigUrl;  
 
   constructor(
     private apiBaseService: ApiBaseService,
@@ -29,7 +29,9 @@ export class ProfileService {
     private alertService: AlertService,
     private location: Location,
     private projectsApiService: ProjectsApiService
-  ) { }
+  ) { 
+
+  }
 
   getFormJsonAndData(): Observable<any> {
     return combineLatest([
